@@ -1,0 +1,20 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:8082:80"
+    depends_on:
+      - counter
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+
+  counter:
+    build: ./counter
+    volumes:
+      - counts:/data
+
+volumes:
+  counts:
