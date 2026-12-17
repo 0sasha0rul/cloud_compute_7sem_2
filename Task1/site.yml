@@ -1,0 +1,22 @@
+---
+- name: Кот в облаке
+  hosts: all
+  become: true
+  tasks:
+    - name: Устанавливаем lighttpd
+      ansible.builtin.apt:
+        name: lighttpd
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Копируем страницу и картинку
+      ansible.builtin.copy:
+        src: site/
+        dest: /var/www/html/
+        mode: "0644"
+
+    - name: Запускаем lighttpd
+      ansible.builtin.service:
+        name: lighttpd
+        state: started
+        enabled: true
